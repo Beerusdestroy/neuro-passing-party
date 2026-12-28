@@ -179,14 +179,14 @@ nav.tabs a.on{background:#a9cbff1f;color:var(--ice)}
 .gname{display:grid;gap:4px;font-size:12px;color:var(--soft);flex:1;min-width:220px}
 .gname input{background:#05070a;border:1px solid #2b3644;border-radius:10px;padding:10px 12px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:18px}
-.wcard{all:unset;cursor:pointer;background:#0b1017;border:1px solid #1d2632;border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.wcard{all:unset;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;background:#0b1017;border:1px solid #1d2632;border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
 .wcard:hover,.wcard:focus-visible{transform:translateY(-3px);border-color:var(--ice)}
 .wcard .ph{aspect-ratio:1;background:linear-gradient(160deg,#1d2633,#0b0f15);display:grid;place-items:center;overflow:hidden}
 .wcard img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .wcard .ph span{font:700 48px Fraunces,serif;color:var(--ice)}
 .wcard b{display:block;padding:10px 12px 2px;font-size:15px}
 .wcard small{display:block;padding:0 12px 12px;font:11px "JetBrains Mono",monospace;color:var(--soft)}
-.wcard .cta{display:block;margin:0 12px 12px;text-align:center;border-radius:999px;background:#a9cbff1f;color:var(--ice);font-weight:700;font-size:13px;padding:7px}
+.wcard .cta{display:block;margin:auto 12px 12px;text-align:center;border-radius:999px;background:#a9cbff1f;color:var(--ice);font-weight:700;font-size:13px;padding:7px}
 .ntabs{display:flex;gap:6px;margin:10px 0 8px;flex-wrap:wrap}
 .ntabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:#46505e}
 .ntabs button i{font-style:normal;font:600 11px "JetBrains Mono",monospace;background:#e3e8ef;border-radius:999px;padding:2px 7px;margin-left:4px}
