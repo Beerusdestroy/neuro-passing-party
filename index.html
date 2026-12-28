@@ -544,7 +544,7 @@ PASSED</div>
     // ticks
     mx.strokeStyle='#a9cbff55';mx.lineWidth=1;for(let i=0;i<=10;i++){const y=Hh*.15+i*Hh*.07;mx.beginPath();mx.moveTo(W-8,y);mx.lineTo(W-(i%5?14:22),y);mx.stroke()}
     rois.forEach((b,i)=>{const dz=Math.abs(si-finds[i].s);b.classList.toggle('off',dz>2.2);b.style.opacity=dz>2.2?0:1-dz/3});
-    $('ovtr').textContent=`Ser 3\nImg ${si+1}/${NS}\nZ ${(157-si*123/39-127+55).toFixed(0)} mm`;
+    $('ovtr').textContent=`Ser 3\nImg ${si+1}/${NS}\nZ ${Math.round(157-si*123/39-127+55)+0} mm`;
     $('slice').value=si;$('slno').textContent=si+1;
   }
   fitMri();paint();addEventListener('resize',()=>{fitMri();paint()});
