@@ -502,7 +502,7 @@ PASSED</div>
   const store={get(){try{return JSON.parse(localStorage.getItem('npp-mine')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('npp-mine',JSON.stringify(v))}catch(e){}}};
   let mine=store.get();mine.notes=mine.notes||{};
   let pin='';try{pin=sessionStorage.getItem('npp-pin')||''}catch(e){}
-  const PH={0:'photos/h1.jpg',3:'photos/h4.jpg',4:'photos/h5.jpg',5:'photos/h6.jpg',6:'photos/h7.jpg',7:'photos/h8.jpg',8:'photos/h9.jpg'},BIO={};
+  const PH={0:'photos/h1.jpg',2:'photos/h3.jpg',3:'photos/h4.jpg',4:'photos/h5.jpg',5:'photos/h6.jpg',6:'photos/h7.jpg',7:'photos/h8.jpg',8:'photos/h9.jpg'},BIO={};
   const H=i=>({id:ids[i],name:sample[i],roll:String(i+1),bio:BIO[i]||'',photo:PH[i]||''});
   const ini=n=>n.replace(/^Dr\.?\s*/,'').trim().charAt(0)||'?';
   const src=h=>h.photo;
