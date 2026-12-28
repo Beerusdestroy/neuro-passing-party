@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neurosurgery passing party: the case file</title>
-<meta name="description" content="An interactive party invitation for nine doctors of the Department of Neurosurgery and Gamma Knife who passed their exams, told as a hospital case file. Guests enter through sliding operating theatre doors under a lit department sign, then a dark MRI console flips through real T2 brain slices with nine circled findings, one per doctor. A results board with PASS stamps and a side-scrolling polaroid strip of the doctors in sorcerer costumes, a Write about us guestbook where batchmates, juniors and faculty pick their role and leave notes, the party plan as steps of an operation on a surgical tray with a theatre monitor showing an ICP waveform and an LED countdown, an RSVP written as a consent form, and a closing discharge summary. Each doctor opens as a case file with photo, write-up and handwritten progress notes in three tabs: batchmates, juniors and faculty. Party on Wednesday 30 December. Black theme with ice blue, surgical green and stamp red.">
+<meta name="description" content="An interactive party invitation for nine doctors of the Department of Neurosurgery and Gamma Knife who passed their exams, told as a hospital case file. Guests enter through sliding operating theatre doors under a lit department sign, then a dark MRI console flips through real T2 brain slices with nine circled findings, one per doctor. A results board with PASS stamps and a side-scrolling polaroid strip of the doctors in sorcerer costumes, a Write about us guestbook where batchmates, juniors and faculty pick their role and leave notes, the party plan as steps of an operation on a surgical tray with a theatre monitor showing an ICP waveform and an LED countdown, an RSVP written as a consent form, and a closing discharge summary. Each doctor opens as a case file with photo, write-up and handwritten progress notes in three tabs: batchmates, juniors and faculty. Date and venue to be revealed. Black theme with ice blue, surgical green and stamp red.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Special+Elite&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -138,6 +138,20 @@ nav.tabs a.on{background:#a9cbff1f;color:var(--ice)}
 .paper .go{background:#183b77;color:#fff}
 .msg{font-size:13px;color:#5d6878;margin:10px 0 0;min-height:1em}
 .slip{display:none;text-align:center}
+.tbr{position:relative;display:inline-block;font-weight:700;color:#ffb347;background:linear-gradient(90deg,#ff7a18,#ffd27a,#fff3c4,#ffd27a,#ff7a18);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:tbrshine 2.4s linear infinite,tbrflick 3.2s steps(1) infinite;filter:drop-shadow(0 0 6px #ff8a1c99);padding:0 .1em}
+.tbr .spk{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 8px 3px #ff9a2e,0 0 18px 5px #ff6a0066;pointer-events:none;opacity:0;animation:spk 1.4s ease-out infinite;-webkit-text-fill-color:initial}
+.tbr .spk:nth-child(3n){width:2px;height:2px;background:#fff}
+.tbr .spk.ln{width:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#ffb347 60%,transparent)}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) rotate(var(--r,0deg)) scale(.5)}10%{opacity:1;transform:translate(0,0) rotate(var(--r,0deg)) scale(1.3)}65%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r,0deg)) scale(.15)}}
+@keyframes tbrshine{to{background-position:-250% 0}}
+@keyframes tbrflick{0%,100%{filter:drop-shadow(0 0 6px #ff8a1c99)}47%{filter:drop-shadow(0 0 14px #ffb347)}49%{filter:drop-shadow(0 0 3px #ff8a1c55)}51%{filter:drop-shadow(0 0 16px #ffc46b)}}
+.paper .tbr,.file .tbr{filter:drop-shadow(0 0 4px #ff7a1866);background-image:linear-gradient(90deg,#c2410c,#f59e0b,#b45309,#f59e0b,#c2410c)}
+.clock{flex-wrap:wrap}.clock .clocktbr{flex-basis:100%;text-align:center;margin:10px 0 0;font:600 13px "JetBrains Mono",monospace;color:#6f7c8c;letter-spacing:.1em;text-transform:uppercase}
+.clock .clocktbr .tbr{font-size:20px;letter-spacing:.08em;margin-left:6px}
+.otsub .tbr{font-size:1.45em;margin-left:4px;letter-spacing:.08em}
+.clock .scr{color:#ff4b55;opacity:.85}
+#mtitle .tbr{font-size:1em}
+@media (prefers-reduced-motion:reduce){.tbr{animation:none}}
 .slip .st{display:inline-block;font:700 24px/1 "DM Sans",sans-serif;letter-spacing:.14em;color:var(--red);border:3px solid var(--red);border-radius:6px;padding:8px 14px;transform:rotate(-6deg);margin:10px 0 16px;mix-blend-mode:multiply}
 .slip dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;max-width:420px;margin:0 auto 18px;font-size:15px}
 .slip dt{font:600 12px "JetBrains Mono",monospace;color:#5d6878;text-transform:uppercase;padding-top:3px}
@@ -304,7 +318,7 @@ nav.tabs a.on{background:#a9cbff1f;color:var(--ice)}
     <div class="otdoor r"><div class="win"></div><span class="bar"></span><div class="lbl"><b>Caps &amp; masks</b>not needed tonight</div><span class="kick"></span></div>
   </div>
   <button class="sensor" id="sensor" type="button"><span class="pad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L2.3 14.6a1.6 1.6 0 0 1 2.5-2L8 15"/></svg></span><span>Wave to open<small>Touch-free door</small></span></button>
-  <p class="otsub">You're invited · Wednesday 30 December</p>
+  <p class="otsub">You're invited · Date <span class="tbr">To be revealed</span></p>
 </div>
 
 <nav class="tabs" aria-label="Sections">
@@ -386,7 +400,7 @@ PASSED</div>
       <div class="vitals"><span>HR <b id="hr">72</b></span><span>SpO₂ <b>99</b></span><span>MOOD <b>ELATED</b></span><span class="icp">ICP <b>SEVERELY RAISED</b></span></div>
     </div>
   </div>
-  <div class="clock" aria-label="Countdown to the party"><span class="lbl">Incision in</span><div id="count" style="display:contents"></div></div>
+  <div class="clock" aria-label="Countdown to the party: date to be revealed"><span class="lbl">Incision in</span><div id="count" style="display:contents"></div></div>
 </section>
 
 <!-- 4 -->
@@ -415,7 +429,7 @@ PASSED</div>
       <div class="st" id="tst">CONSENTED</div>
       <h4 id="tmsg"></h4>
       <p id="tsub" style="color:#46505e;margin:0 0 16px"></p>
-      <dl id="tdl"><dt>Follow-up</dt><dd>Wednesday 30 December 2026, 7:30 PM</dd><dt>Venue</dt><dd>The Grand Terrace, rooftop hall</dd><dt>Bring</dt><dd id="tbring"></dd></dl>
+      <dl id="tdl"><dt>Follow-up</dt><dd><span class="tbr">To be revealed</span></dd><dt>Venue</dt><dd><span class="tbr">To be revealed</span></dd><dt>Bring</dt><dd id="tbring"></dd></dl>
       <button class="ghost" type="button" id="again" style="color:var(--pink);border-color:var(--line)">Change my answer</button>
     </div>
     <p class="msg" id="rsvpmsg"></p>
@@ -438,7 +452,7 @@ PASSED</div>
       <dt>Course</dt><dd>Long nights, longer cases, too much coffee. Responded well to treatment.</dd>
       <dt>Condition</dt><dd>Passed the final examination. Stable and celebrating.</dd>
       <dt>Advice</dt><dd>Celebrate with friends. Repeat dose of dancing as required.</dd>
-      <dt>Follow-up</dt><dd>Wednesday 30 December 2026, 7:30 PM, The Grand Terrace</dd>
+      <dt>Follow-up</dt><dd>Date and venue <span class="tbr">To be revealed</span></dd>
       <dt>Dress</dt><dd>Smart evening wear. Scrubs strictly not allowed.</dd>
     </dl>
     <div class="sigs" id="sigs"></div>
@@ -449,7 +463,7 @@ PASSED</div>
       <form class="hostbox" id="hostform"><input id="hostpin" type="password" inputmode="numeric" placeholder="Host PIN" aria-label="Host PIN" autocomplete="off"><button class="ghost" type="submit">Turn on</button></form>
       <p class="msg" id="hostmsg" style="color:var(--soft)"></p>
     </details>
-    <div>Sample venue, to be replaced with yours. MRI images: ICBM 2009c T2 template, McConnell Brain Imaging Centre, via TemplateFlow.</div>
+    <div>MRI images: ICBM 2009c T2 template, McConnell Brain Imaging Centre, via TemplateFlow.</div>
   </div>
 </section>
 </main>
@@ -562,7 +576,7 @@ PASSED</div>
   $('rois').addEventListener('click',e=>{const b=e.target.closest('.roi');if(b)openSheet(+b.dataset.i)});
   // typed report
   let startReport=()=>{};
-  {const lines=[['FINDINGS: ','Nine well-circumscribed neurosurgeons, newly qualified. No residual exam stress.'],['IMPRESSION: ','Celebration indicated.'],['ADVICE: ','Follow-up on 30 Dec 2026. Smart evening wear.']];
+  {const lines=[['FINDINGS: ','Nine well-circumscribed neurosurgeons, newly qualified. No residual exam stress.'],['IMPRESSION: ','Celebration indicated.'],['ADVICE: ','Follow-up date and venue to be revealed. Smart evening wear.']];
    const el=$('report');let html='',li=0,ci=0;
    const tick=()=>{if(li>=lines.length){el.innerHTML=html;return}
      const [k,v]=lines[li];ci++;const part=v.slice(0,ci);el.innerHTML=html+`<b>${k}</b>${esc(part)}<span class="caret"></span>`;
@@ -588,24 +602,32 @@ PASSED</div>
   $('gwby').addEventListener('input',()=>{$('wby').value=$('gwby').value});
   $('reel').addEventListener('click',e=>{const b=e.target.closest('.pol');if(b)openSheet(+b.dataset.i)});
 
+  // ---------- sparks around "to be revealed" ----------
+  function spark(root){(root||document).querySelectorAll('.tbr').forEach(t=>{if(t.dataset.sp)return;t.dataset.sp=1;
+    if(calm)return;const sz=Math.max(14,parseFloat(getComputedStyle(t).fontSize)||14),N=Math.round(18+sz*.6);
+    for(let i=0;i<N;i++){const k=document.createElement('i');k.className='spk'+(i%5===0?' ln':'');
+      const a=Math.random()*Math.PI*2,d=sz*(1.1+Math.random()*1.9);k.style.setProperty('--r',(a*180/Math.PI).toFixed(0)+'deg');
+      k.style.cssText=`left:${8+Math.random()*84}%;top:${20+Math.random()*60}%;--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d*.7).toFixed(1)}px;animation-delay:${(Math.random()*1.6).toFixed(2)}s;animation-duration:${(0.9+Math.random()*0.9).toFixed(2)}s`;
+      t.appendChild(k)}})}
+  spark();
   // ---------- 3. theatre ----------
   const svg=(inner)=>`<svg viewBox="0 0 320 48" aria-hidden="true">${inner}</svg>`;
   const steps=[
-    {name:'Scalpel',st:'Incision',kick:'When',title:'Wednesday, 30 December 2026',big:'7:30 PM till late',sub:'The first cut is the earliest. Please be on time.',
+    {name:'Scalpel',st:'Incision',kick:'When',title:'<span class="tbr">To be revealed</span>',big:'Date and time coming soon.',sub:'The first cut is the earliest. Watch this space.',
      art:svg('<rect x="10" y="19" width="190" height="10" rx="4" fill="url(#steel)"/><g stroke="#5d6672" stroke-width="1">'+[40,52,64,76,88].map(x=>`<line x1="${x}" y1="21" x2="${x}" y2="27"/>`).join('')+'</g><path d="M198 21 L232 21 L304 27 Q272 35 232 30 L198 28 Z" fill="url(#blade)" stroke="#6d7784" stroke-width=".8"/>')},
-    {name:'Craniotome',st:'Craniotomy',kick:'Where',title:'The Grand Terrace',big:'Rooftop hall',sub:'Address and map link to follow. Valet parking at the gate.',
+    {name:'Craniotome',st:'Craniotomy',kick:'Where',title:'<span class="tbr">To be revealed</span>',big:'Venue under wraps.',sub:'Address and map link to follow.',
      art:svg('<path d="M10 24 C-4 24 2 42 -6 48" stroke="#3d4652" stroke-width="4" fill="none"/><rect x="10" y="13" width="172" height="22" rx="11" fill="url(#steel)"/><rect x="60" y="15" width="40" height="18" rx="4" fill="#2f3c4d"/><path d="M180 15 L242 21 L242 27 L180 33 Z" fill="url(#steel)"/><rect x="242" y="22.5" width="48" height="3" fill="#8e98a5"/><circle cx="294" cy="24" r="5.5" fill="url(#blade)" stroke="#6d7784"/>')},
     {name:'Bipolar forceps',st:'Haemostasis',kick:'Dress code',title:'Smart evening wear',big:'Scrubs strictly not allowed.',sub:'Theatre caps also not allowed. Dancing shoes encouraged.',
      art:svg('<path d="M20 19 L200 22 L302 23.4" stroke="url(#steel)" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M20 29 L200 26 L302 24.6" stroke="url(#steel)" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="6" y="15" width="44" height="18" rx="4" fill="#3d6fb6"/><rect x="0" y="21" width="10" height="6" rx="2" fill="#24456f"/>')},
     {name:'Suction',st:'The main procedure',kick:'On the night',title:'Dinner, toasts and dancing',big:'Nine short speeches, we promise.',sub:'Vegetarian and non-vegetarian menus. A live band from 9 PM.',
      art:svg('<rect x="10" y="17" width="128" height="14" rx="7" fill="url(#steel)"/><circle cx="108" cy="24" r="3.4" fill="#2f3c4d"/><path d="M136 24 L254 24 L296 36" stroke="url(#steel)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')},
-    {name:'Needle holder',st:'Closure',kick:'RSVP',title:'Sign the consent form',big:'Reply by 29 December.',sub:'Scroll down to the consent form. It takes ten seconds.',
+    {name:'Needle holder',st:'Closure',kick:'RSVP',title:'Sign the consent form',big:'Reply as soon as you can.',sub:'Scroll down to the consent form. It takes ten seconds.',
      art:svg('<circle cx="22" cy="13" r="9" stroke="url(#steel)" stroke-width="4" fill="none"/><circle cx="22" cy="35" r="9" stroke="url(#steel)" stroke-width="4" fill="none"/><path d="M30 15 L170 23 L240 24" stroke="url(#steel)" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M30 33 L170 25 L240 24" stroke="url(#steel)" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M232 20.5 L292 23 L292 25 L232 27.5 Z" fill="url(#steel)"/><path d="M289 24 a11 11 0 0 0 18 9" stroke="#6d7784" stroke-width="1.6" fill="none"/><path d="M289 24 C270 40 240 44 214 42" stroke="#183b77" stroke-width="1" fill="none"/>')}];
   $('tray').innerHTML=steps.map((s,i)=>`<button type="button" class="inst" role="tab" data-i="${i}" aria-selected="false">${s.art}<span class="lb">${i+1} · ${s.st}<small>${s.name} — ${s.kick}</small></span></button>`).join('');
   let stp=0,stepAuto=!calm,stepTimer=0;
   function setStep(i,user){stp=(i+steps.length)%steps.length;const s=steps[stp];
     [...$('tray').children].forEach((b,k)=>{b.classList.toggle('on',k===stp);b.setAttribute('aria-selected',k===stp)});
-    $('mstep').textContent=`STEP ${stp+1}/${steps.length}`;$('mkick').textContent=`${s.st.toUpperCase()} · ${s.kick.toUpperCase()}`;$('mtitle').textContent=s.title;$('mbig').textContent=s.big;$('msub').textContent=s.sub;
+    $('mstep').textContent=`STEP ${stp+1}/${steps.length}`;$('mkick').textContent=`${s.st.toUpperCase()} · ${s.kick.toUpperCase()}`;$('mtitle').innerHTML=s.title;spark($('mtitle'));$('mbig').textContent=s.big;$('msub').textContent=s.sub;
     if(user)stepAuto=false}
   $('tray').addEventListener('click',e=>{const b=e.target.closest('.inst');if(b)setStep(+b.dataset.i,true)});
   $('tray').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();setStep(stp+1,true);$('tray').children[stp].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();setStep(stp-1,true);$('tray').children[stp].focus()}});
@@ -617,9 +639,11 @@ PASSED</div>
    const draw=()=>{let d='';for(let x=0;x<=400;x+=1)d+=(x?'L':'M')+x+' '+(30+beat(x+x0)).toFixed(1);p.setAttribute('d',d);x0+=2.2;if(!calm)requestAnimationFrame(draw)};draw();
    setInterval(()=>$('hr').textContent=88+Math.round(Math.random()*8),2000)}
   // countdown
-  const party=new Date(2026,11,30,19,30);
-  const tick=()=>{let s=Math.max(0,(party-new Date())/1000);const u=[["days",86400],["hours",3600],["mins",60],["secs",1]];$('count').innerHTML=u.map(([n,v])=>{const q=Math.floor(s/v);s-=q*v;return `<div><b>${pad(q)}</b><span>${n}</span></div>`}).join('')};
-  tick();setInterval(tick,1000);
+  // date not announced yet: scrambling digits until the reveal
+  const units=["days","hours","mins","secs"];
+  $('count').innerHTML=units.map(n=>`<div><b class="scr">??</b><span>${n}</span></div>`).join('')+`<p class="clocktbr">Date ${'<span class="tbr">To be revealed</span>'}</p>`;
+  spark($('count'));
+  if(!calm)setInterval(()=>{document.querySelectorAll('#count .scr').forEach(b=>{b.textContent=Math.random()<.35?'??':pad(Math.floor(Math.random()*100))})},140);
 
   // ---------- 4. consent ----------
   $('today').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
