@@ -507,7 +507,7 @@ PASSED</div>
   const $=i=>document.getElementById(i);
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sample=["Dr. Het Shah","Dr. Kushagra Pandey","Dr. Devnandan Misra","Dr. Anish M","Dr. Tejas Narkhede","Dr. Bipin Mishra","Dr. Mahnaaz Azeem Sultana","Dr. Sarvesh Yadav","Dr. Kavi Mudgal"];
+  const sample=["Dr. Het Shah","Dr. Kushagra Pandey","Dr. Devnandan Misra","Dr. Anish M","Dr. Tejas Narkhede","Dr. Bipin Mishra","Dr. Mahnaaz Sultana Azeem","Dr. Sarvesh Yadav","Dr. Kavi Mudgal"];
   const ids=sample.map((_,i)=>'h'+(i+1));
   let notes=[],rsvps=[],cur=-1,live=false;
   // ---------- Supabase (public, no login) ----------
