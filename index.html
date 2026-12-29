@@ -75,7 +75,8 @@ nav.tabs a.on{background:#a9cbff1f;color:var(--ice)}
 @keyframes stamp{to{transform:rotate(-8deg) scale(1);opacity:.92}}
 .result .sig{display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#5d6878}
 .result .sig i{font:500 22px/1 Caveat,cursive;color:#28406a;display:block}
-.sig{flex-wrap:wrap;gap:10px;align-items:flex-end}.sigs2{display:flex;gap:22px;text-align:center}.sigs2>span{min-width:0}.sigs2 i{white-space:nowrap;border-bottom:1px solid #9aa4b1;padding:0 4px 5px;margin-bottom:4px}@media (max-width:600px){.sig{justify-content:center}.sigs2{gap:18px;width:100%;justify-content:center}.sigs2>span{flex:0 1 auto}.sigs2 i{font-size:15px;white-space:nowrap;padding:0 0 4px}}
+.sig{flex-wrap:wrap;gap:10px;align-items:flex-end}.decl{text-align:center}.decl i{white-space:nowrap;border-bottom:1px solid #9aa4b1;padding:0 4px 5px;margin-bottom:4px}@media (max-width:600px){.decl i{font-size:15px}}
+.sigs2{display:flex;gap:22px;text-align:center}.sigs2>span{min-width:0}.sigs2 i{white-space:nowrap;border-bottom:1px solid #9aa4b1;padding:0 4px 5px;margin-bottom:4px}@media (max-width:600px){.sig{justify-content:center}.sigs2{gap:18px;width:100%;justify-content:center}.sigs2>span{flex:0 1 auto}.sigs2 i{font-size:15px;white-space:nowrap;padding:0 0 4px}}
 .reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 6px 18px;margin-top:10px;scrollbar-width:thin}
 .pol{all:unset;cursor:pointer;flex:0 0 172px;scroll-snap-align:center;background:#f6f7f9;padding:10px 10px 12px;box-shadow:0 14px 24px -10px #000c;transition:transform .25s;position:relative;color:var(--pink)}
 .pol:nth-child(odd){transform:rotate(-2.4deg)}.pol:nth-child(even){transform:rotate(1.8deg)}
@@ -389,7 +390,7 @@ PASSED</div>
       <h3>Final Examination · Neurosurgery</h3>
       <div class="sub">List of successful candidates</div>
       <ol class="rows" id="rows"></ol>
-      <div class="sig"><span>Date of declaration</span><span class="sigs2"><span><i>Prof. P. S. Chandra</i>HOD</span><span><i>Prof. Vivek Tandon</i>Professor</span></span></div>
+      <div class="sig"><span class="decl"><i>16 December 2026</i>Date of declaration</span><span class="sigs2"><span><i>Prof. P. S. Chandra</i>HOD</span><span><i>Prof. Vivek Tandon</i>Professor</span></span></div>
     </div>
     <div class="reel" id="reel" aria-label="Doctors' photos. Scroll sideways."></div>
   </div>
