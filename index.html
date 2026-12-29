@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neurosurgery passing party: the case file</title>
-<meta name="description" content="An interactive party invitation for nine doctors of the Department of Neurosurgery and Gamma Knife who passed their exams, told as a hospital case file. Guests enter through sliding operating theatre doors under a lit department sign, then a dark MRI console flips through real T2 brain slices with nine circled findings, one per doctor. A results board with PASS stamps and a side-scrolling polaroid strip of the doctors in sorcerer costumes, a Write about us guestbook where batchmates, juniors and faculty pick their role and leave notes, the party plan as steps of an operation on a surgical tray with a theatre monitor showing an ICP waveform and an LED countdown, an RSVP written as a consent form, and a closing discharge summary. Each doctor opens as a case file with photo, write-up and handwritten progress notes in three tabs: batchmates, juniors and faculty. Party on Wednesday 30 December 2026, 7:30 PM onwards, at Nebo by The Sky High, Ansal Plaza. Black theme with ice blue, surgical green and stamp red.">
+<meta name="description" content="An interactive party invitation for nine doctors of the Department of Neurosurgery and Gamma Knife who passed their exams, told as a hospital case file. Guests enter through sliding operating theatre doors under a lit department sign, then a dark MRI console flips through real T2 brain slices with nine circled findings, one per doctor. A results board with PASS stamps and a side-scrolling polaroid strip of the doctors in sorcerer costumes, a Write about us guestbook where juniors, batchmates, seniors and faculty pick their role and leave notes, the party plan as steps of an operation on a surgical tray with a theatre monitor showing an ICP waveform and an LED countdown, an RSVP written as a consent form, and a closing discharge summary. Each doctor opens as a case file with photo, write-up and handwritten progress notes in four tabs: juniors, batchmates, seniors and faculty. Party on Wednesday 30 December 2026, 7:30 PM onwards, at Nebo by The Sky High, Ansal Plaza. Black theme with ice blue, surgical green and stamp red.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Special+Elite&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -398,12 +398,13 @@ PASSED</div>
 <section id="write">
   <div class="kicker">Guestbook</div>
   <h2 style="font-size:clamp(30px,5vw,48px)">Write about us</h2>
-  <p class="lead">Batchmates, juniors and faculty: tell us who you are, then pick a doctor. Each case file keeps your notes in three tabs, and everyone can read who wrote what. No login needed.</p>
+  <p class="lead">Juniors, batchmates, seniors and faculty: tell us who you are, then pick a doctor. Each case file keeps your notes in four tabs, and everyone can read who wrote what. No login needed.</p>
   <div class="wbox">
     <div class="roles" role="radiogroup" aria-label="I am a">
       <span class="rl">I am a</span>
-      <label><input type="radio" name="grole" value="batch"><span>Batchmate</span></label>
       <label><input type="radio" name="grole" value="junior"><span>Junior</span></label>
+      <label><input type="radio" name="grole" value="batch"><span>Batchmate</span></label>
+      <label><input type="radio" name="grole" value="senior"><span>Senior</span></label>
       <label><input type="radio" name="grole" value="faculty"><span>Faculty</span></label>
     </div>
     <label class="gname">Your name<input id="gwby" maxlength="40" autocomplete="name" placeholder="So they know who wrote it"></label>
@@ -512,14 +513,15 @@ PASSED</div>
     <div class="notes">
       <h4>Progress notes for <span id="sname2"></span></h4>
       <div class="ntabs" role="tablist" aria-label="Who wrote the notes">
-        <button type="button" role="tab" data-g="batch">Batchmates <i></i></button>
         <button type="button" role="tab" data-g="junior">Juniors <i></i></button>
+        <button type="button" role="tab" data-g="batch">Batchmates <i></i></button>
+        <button type="button" role="tab" data-g="senior">Seniors <i></i></button>
         <button type="button" role="tab" data-g="faculty">Faculty <i></i></button>
       </div>
       <ul id="wall"></ul>
       <form id="wish">
         <label>Your name<input id="wby" maxlength="40" autocomplete="name" required></label>
-        <label>I am a<select id="wrole" required><option value="">Choose…</option><option value="batch">Batchmate</option><option value="junior">Junior</option><option value="faculty">Faculty</option></select></label>
+        <label>I am a<select id="wrole" required><option value="">Choose…</option><option value="junior">Junior</option><option value="batch">Batchmate</option><option value="senior">Senior</option><option value="faculty">Faculty</option></select></label>
         <label>Your note<textarea id="wtext" rows="1" maxlength="400" placeholder="Congratulations, Doctor!" required></textarea></label>
         <button class="send" id="wsend" type="submit">Add note</button>
         <p class="msg" id="wmsg"></p>
@@ -550,10 +552,10 @@ PASSED</div>
   const ini=n=>n.replace(/^Dr\.?\s*/,'').trim().charAt(0)||'?';
   const src=h=>h.photo;
   const pad=s=>String(s).padStart(2,'0');
-  const GR={batch:'Batchmate',junior:'Junior',faculty:'Faculty'};
+  const GR={junior:'Junior',batch:'Batchmate',senior:'Senior',faculty:'Faculty'};
   const wishesFor=id=>{const d=ids.indexOf(id)+1;return notes.filter(n=>n.doctor===d).map(n=>({nid:n.id,by:n.name,t:n.body,at:Date.parse(n.created_at)||0,g:GR[n.role]?n.role:'batch',mine:mine.notes[d]?.id===n.id})).sort((a,b)=>b.at-a.at)};
   let ntab='batch',myRole='';
-  const countBy=id=>{const c={batch:0,junior:0,faculty:0};wishesFor(id).forEach(w=>c[w.g]++);return c};
+  const countBy=id=>{const c={junior:0,batch:0,senior:0,faculty:0};wishesFor(id).forEach(w=>c[w.g]++);return c};
   const cnt=c=>c?c+(c>1?' notes':' note'):'no notes yet';
 
   // ---------- noise ----------
@@ -616,7 +618,7 @@ PASSED</div>
   function renderResults(){
     $('rows').innerHTML=ids.map((_,i)=>{const h=H(i);return `<li class="${stamped?'on':''}" style="--i:${i}"><button type="button" data-i="${i}" aria-label="Open case file of ${esc(h.name)}"><span class="rn">${esc(h.roll.padStart?h.roll.padStart(2,'0'):h.roll)}</span><span>${esc(h.name)} <span class="ct">· ${cnt(wishesFor(h.id).length)}</span></span><span class="stamp" style="animation-delay:${i*.16}s">PASS</span></button></li>`}).join('');
     $('reel').innerHTML=ids.map((_,i)=>{const h=H(i);return `<button type="button" class="pol" data-i="${i}"><span class="tape"></span><div class="ph">${h.photo?`<img alt="Photo of ${esc(h.name)}" src="${src(h)}" loading="lazy">`:`<span>${esc(ini(h.name))}</span>`}</div><b>${esc(h.name)}</b><small>Roll ${esc(h.roll)} · ${cnt(wishesFor(h.id).length)}</small></button>`}).join('');
-    $('wgrid').innerHTML=ids.map((_,i)=>{const h=H(i),c=countBy(h.id);return `<button type="button" class="wcard" data-i="${i}" aria-label="Write about ${esc(h.name)}"><div class="ph">${h.photo?`<img alt="" src="${src(h)}" loading="lazy">`:`<span>${esc(ini(h.name))}</span>`}</div><b>${esc(h.name)}</b><small>Batch ${c.batch} · Juniors ${c.junior} · Faculty ${c.faculty}</small><span class="cta">Write a note</span></button>`}).join('');
+    $('wgrid').innerHTML=ids.map((_,i)=>{const h=H(i),c=countBy(h.id);return `<button type="button" class="wcard" data-i="${i}" aria-label="Write about ${esc(h.name)}"><div class="ph">${h.photo?`<img alt="" src="${src(h)}" loading="lazy">`:`<span>${esc(ini(h.name))}</span>`}</div><b>${esc(h.name)}</b><small>Jr ${c.junior} · Batch ${c.batch} · Sr ${c.senior} · Fac ${c.faculty}</small><span class="cta">Write a note</span></button>`}).join('');
     $('sigs').innerHTML=ids.map((_,i)=>{const h=H(i);return `<div><i>${esc(h.name.replace(/^Dr\.?\s*/,''))}</i><small>Dr. · Roll ${esc(h.roll)}</small></div>`}).join('');
     rois.forEach((b,i)=>{const h=H(i);b.setAttribute('aria-label','Open case file of '+h.name);b.firstChild.textContent=`${i+1} · Dr. ${h.name.replace(/^Dr\.?\s*/,'').split(/\s+/)[0]}`});
   }
@@ -706,7 +708,7 @@ PASSED</div>
     $('sbio').textContent=h.bio||'Write-up coming soon.';
     const all=wishesFor(h.id),c=countBy(h.id),dd=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
     document.querySelectorAll('.ntabs button').forEach(b=>{const g=b.dataset.g;b.setAttribute('aria-selected',g===ntab);b.querySelector('i').textContent=c[g]});
-    const w=all.filter(x=>x.g===ntab),who={batch:'batchmates',junior:'juniors',faculty:'faculty'}[ntab];
+    const w=all.filter(x=>x.g===ntab),who={batch:'batchmates',junior:'juniors',senior:'seniors',faculty:'faculty'}[ntab];
     $('wall').innerHTML=w.length?w.map(x=>`<li data-d="${esc(dd(x.at))}"><p>${esc(x.t)}</p><b>— ${esc(x.by||'A guest')}${x.mine?' (you)':''}</b>${pin?`<button type="button" class="del" data-k="note" data-id="${x.nid}" aria-label="Delete this note">Delete</button>`:''}</li>`).join(''):`<li class="empty" data-d="">No notes from ${who} yet. Write the first one.</li>`;
     if(!keepForm){
       const d=cur+1,my=mine.notes[d]&&notes.find(n=>n.id===mine.notes[d].id);
@@ -718,7 +720,7 @@ PASSED</div>
     }
   }
   let lastFocus=null;
-  function openSheet(i,write){if($('sheet').hidden)lastFocus=document.activeElement;cur=(i+ids.length)%ids.length;{const c=countBy(ids[cur]);ntab=write&&myRole?myRole:(c[ntab]||!(c.batch+c.junior+c.faculty)?ntab:['batch','junior','faculty'].find(g=>c[g]))}$('sheet').hidden=false;document.body.style.overflow='hidden';renderSheet(false);$('sheet').querySelector('.file').scrollTop=0;if(write){$('wish').scrollIntoView({block:'center'});$('wtext').focus()}else $('close').focus()}
+  function openSheet(i,write){if($('sheet').hidden)lastFocus=document.activeElement;cur=(i+ids.length)%ids.length;{const c=countBy(ids[cur]);ntab=write&&myRole?myRole:(c[ntab]||!(c.batch+c.junior+c.senior+c.faculty)?ntab:['junior','batch','senior','faculty'].find(g=>c[g]))}$('sheet').hidden=false;document.body.style.overflow='hidden';renderSheet(false);$('sheet').querySelector('.file').scrollTop=0;if(write){$('wish').scrollIntoView({block:'center'});$('wtext').focus()}else $('close').focus()}
   const closeSheet=()=>{$('sheet').hidden=true;document.body.style.overflow='';cur=-1;lastFocus?.focus?.()};
   $('close').addEventListener('click',closeSheet);
   $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
@@ -729,7 +731,7 @@ PASSED</div>
   $('wish').addEventListener('submit',async e=>{
     e.preventDefault();
     const id=ids[cur],by=$('wby').value.trim(),t=$('wtext').value.trim(),g=$('wrole').value;if(!by||!t)return;
-    if(!GR[g]){$('wmsg').textContent='Choose whether you are a batchmate, junior or faculty.';$('wrole').focus();return}
+    if(!GR[g]){$('wmsg').textContent='Choose whether you are a junior, batchmate, senior or faculty.';$('wrole').focus();return}
     $('wsend').disabled=true;$('wmsg').textContent='Saving…';
     try{const d=cur+1,m=mine.notes[d];
       if(m&&notes.some(n=>n.id===m.id))await rpc('edit_note',{p_id:m.id,p_token:m.token,p_body:t.slice(0,600)});
