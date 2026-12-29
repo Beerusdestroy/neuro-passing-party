@@ -674,7 +674,7 @@ PASSED</div>
   setInterval(()=>{if(stepAuto&&planSeen)setStep(stp+1)},4200);
   // ECG
   {const p=$('ecg');let x0=0;const G=(m,c,w,a)=>a*Math.exp(-((m-c)**2)/(2*w*w)),beat=x=>{const m=x%72;return 12-(G(m,14,2.4,24)+G(m,25,4.2,33)+G(m,40,3.6,15)+G(m,30,14,4)+G(m,72,10,4)+G(m,0,10,4))};
-   const draw=()=>{let d='';for(let x=0;x<=400;x+=1)d+=(x?'L':'M')+x+' '+(30+beat(x+x0)).toFixed(1);p.setAttribute('d',d);x0+=2.2;if(!calm)requestAnimationFrame(draw)};draw();
+   let last=0;const draw=t=>{if(t){const dt=Math.min(.05,last?(t-last)/1000:0);last=t;x0+=66*dt}let d='';for(let x=0;x<=400;x+=1)d+=(x?'L':'M')+x+' '+(30+beat(x+x0)).toFixed(1);p.setAttribute('d',d);if(!calm)requestAnimationFrame(draw)};draw();
    setInterval(()=>$('hr').textContent=88+Math.round(Math.random()*8),2000);
    let icp=31;const icpT=()=>{icp=Math.max(22,Math.min(37,Math.round(icp*.4+(22+Math.random()*15)*.6)));$('icpv').textContent=icp;setTimeout(icpT,700+Math.random()*1100)};if(!calm)icpT()}
   // countdown
