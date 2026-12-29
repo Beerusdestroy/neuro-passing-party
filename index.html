@@ -98,6 +98,7 @@ nav.tabs a.on{background:#a9cbff1f;color:var(--ice)}
 .inst:hover{transform:translateY(-2px)}
 .inst.on{transform:translateY(-4px) scale(1.015);box-shadow:inset 0 1px 0 #fff,0 12px 18px -6px #000a,0 0 0 2px #a9cbff}
 .inst:focus-visible{box-shadow:0 0 0 3px var(--ice)}
+.monitor.flash{animation:monflash 1.2s ease-out}@keyframes monflash{0%{box-shadow:0 0 0 2px #a9cbff,0 0 30px #6aa8ffaa}100%{box-shadow:0 0 0 0 transparent}}
 /* --- instrument tray, with flair --- */
 .tray{background:radial-gradient(120% 60% at 50% 0%,#2a3442 0%,#141a22 55%,#0b0f14 100%);border:1px solid #2c3746;box-shadow:inset 0 1px 0 #ffffff18,inset 0 -10px 30px #0008,0 20px 40px -14px #000,0 0 40px -10px #23c48a33;gap:8px}
 .inst{position:relative;overflow:hidden;background:linear-gradient(180deg,#1b232e,#121820);border:1px solid #2a3543;box-shadow:inset 0 1px 0 #ffffff12,0 4px 10px -4px #000c;color:#e7eef7;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,background .3s}
@@ -657,7 +658,9 @@ PASSED</div>
     [...$('tray').children].forEach((b,k)=>{b.classList.toggle('on',k===stp);b.setAttribute('aria-selected',k===stp)});
     $('mstep').textContent=`STEP ${stp+1}/${steps.length}`;$('mkick').textContent=`${s.st.toUpperCase()} · ${s.kick.toUpperCase()}`;$('mtitle').innerHTML=s.title;spark($('mtitle'));$('mbig').textContent=s.big;$('msub').innerHTML=s.sub;
     if(user)stepAuto=false}
-  $('tray').addEventListener('click',e=>{const b=e.target.closest('.inst');if(b)setStep(+b.dataset.i,true)});
+  $('tray').addEventListener('click',e=>{const b=e.target.closest('.inst');if(!b)return;setStep(+b.dataset.i,true);
+    const m=document.querySelector('.monitor'),r=m.getBoundingClientRect();
+    if(r.top>innerHeight*.55||r.bottom<80){m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');m.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}});
   $('tray').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();setStep(stp+1,true);$('tray').children[stp].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();setStep(stp-1,true);$('tray').children[stp].focus()}});
   setStep(0);
   let planSeen=false;new IntersectionObserver(es=>{planSeen=es[0].isIntersecting},{threshold:.3}).observe($('plan'));
