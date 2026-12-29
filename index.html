@@ -134,7 +134,9 @@ nav.tabs a.on{background:#a9cbff1f;color:var(--ice)}
 .ecg path{fill:none;stroke:#6fe3c6;stroke-width:1.6;filter:drop-shadow(0 0 4px #6fe3c6)}
 .vitals{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;color:#6f8da8;margin-top:6px}
 .vitals b{color:#6fe3c6;font-size:16px}
-.icpv{display:inline-block;min-width:2ch;margin-left:6px;font:700 22px/1 "JetBrains Mono",monospace;color:#ff4b55;letter-spacing:0;text-shadow:0 0 10px #ff2a3599;vertical-align:-4px}
+@keyframes icpglow{0%,100%{opacity:1;text-shadow:0 0 10px #ff2a3599}50%{opacity:.6;text-shadow:0 0 3px #ff2a3533}}
+@media (prefers-reduced-motion:reduce){.icpv{animation:none}}
+.icpv{display:inline-block;min-width:2ch;margin:0 5px;text-align:center;animation:icpglow 2.6s ease-in-out infinite;font:700 22px/1 "JetBrains Mono",monospace;color:#ff4b55;letter-spacing:0;text-shadow:0 0 10px #ff2a3599;vertical-align:-4px}
 .vitals .icp b{color:#ff4b55;text-shadow:0 0 8px #ff2a3577;animation:alarm 1.2s ease-in-out infinite}
 @keyframes alarm{50%{opacity:.45}}
 .icpl{fill:#a9b8c8;font:9px "JetBrains Mono",monospace}
@@ -428,7 +430,7 @@ PASSED</div>
       <h3 id="mtitle"></h3>
       <p class="big" id="mbig"></p>
       <p id="msub"></p>
-      <div style="display:flex;justify-content:space-between;font-size:10px;color:#6f8da8;letter-spacing:.1em;margin-top:auto;padding-top:16px"><span>ICP · mmHg <b id="icpv" class="icpv">31</b></span><span>P2 &gt; P1 · poor compliance</span></div><svg class="ecg" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path id="ecg"/></svg>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#6f8da8;letter-spacing:.1em;margin-top:auto;padding-top:16px"><span>ICP <b id="icpv" class="icpv">31</b> mmHg</span><span>P2 &gt; P1 · poor compliance</span></div><svg class="ecg" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path id="ecg"/></svg>
       <div class="vitals"><span>HR <b id="hr">72</b></span><span>SpO₂ <b>99</b></span><span>MOOD <b>ELATED</b></span><span class="icp">ICP <b>SEVERELY RAISED</b></span></div>
     </div>
   </div>
